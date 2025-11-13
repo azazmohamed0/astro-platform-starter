@@ -1,0 +1,647 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Space Shooter - Android Game">
+  <div class="game-container">
+    <canvas id="gameCanvas"></canvas>
+    <div id="gameUI" class="game-ui">
+      <div class="ui-top">
+        <div class="stat">
+          <span class="label">Score:</span>
+          <span id="score" class="value">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Health:</span>
+          <span id="health" class="value">100</span>
+        </div>
+        <button id="pauseBtn" class="btn-pause">⏸</button>
+      </div>
+    </div>
+    <div id="gameOver" class="game-over hidden">
+      <div class="game-over-content">
+        <h1>Game Over</h1>
+        <p class="final-score">Final Score: <span id="finalScore">0</span></p>
+        <button id="restartBtn" class="btn-restart">Play Again</button>
+        <a href="/" class="btn-home">Home</a>
+      </div>
+    </div>
+    <div id="startScreen" class="start-screen">
+      <div class="start-content">
+        <h1>Space Shooter</h1>
+        <p class="instructions">Drag to move your ship<br/>Auto-fire at enemies</p>
+        <button id="startBtn" class="btn-start">Start Game</button>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 100%);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+
+  #gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .ui-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .stat {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(59, 130, 246, 0.5);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .label {
+    color: #60a5fa;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .value {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 60px;
+  }
+
+  .btn-pause {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(59, 130, 246, 0.5);
+    color: #fff;
+    font-size: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: all 0.2s;
+  }
+
+  .btn-pause:active {
+    background: rgba(59, 130, 246, 0.3);
+    transform: scale(0.95);
+  }
+
+  .game-over,
+  .start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: auto;
+  }
+
+  .game-over.hidden,
+  .start-screen.hidden {
+    display: none;
+  }
+
+  .game-over-content,
+  .start-content {
+    text-align: center;
+    padding: 40px;
+    background: rgba(26, 31, 58, 0.95);
+    border-radius: 20px;
+    border: 3px solid #3b82f6;
+    max-width: 90%;
+  }
+
+  h1 {
+    color: #60a5fa;
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+
+  .instructions {
+    color: #94a3b8;
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+
+  .final-score {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .final-score span {
+    color: #fbbf24;
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  .btn-start,
+  .btn-restart,
+  .btn-home {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #fff;
+    border: none;
+    padding: 18px 40px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-start:active,
+  .btn-restart:active,
+  .btn-home:active {
+    transform: scale(0.95);
+  }
+
+  .btn-home {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  }
+
+  @media (max-width: 768px) {
+    .ui-top {
+      padding: 15px;
+    }
+
+    .stat {
+      padding: 8px 15px;
+    }
+
+    .label {
+      font-size: 14px;
+    }
+
+    .value {
+      font-size: 18px;
+      min-width: 50px;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .btn-start,
+    .btn-restart,
+    .btn-home {
+      padding: 15px 35px;
+      font-size: 18px;
+    }
+  }
+</style>
+
+<script>
+  // Game Configuration
+  const CONFIG = {
+    playerSpeed: 5,
+    bulletSpeed: 8,
+    enemySpeed: 2,
+    enemySpawnRate: 0.02,
+    fireRate: 250, // ms between shots
+    playerSize: 40,
+    enemySize: 35,
+    bulletSize: 8,
+  };
+
+  // Game State
+  let gameState = {
+    running: false,
+    paused: false,
+    score: 0,
+    health: 100,
+    player: null,
+    bullets: [],
+    enemies: [],
+    lastFireTime: 0,
+    touchX: null,
+    touchY: null,
+  };
+
+  // Canvas Setup
+  const canvas = document.getElementById('gameCanvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  // Player Class
+  class Player {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+
+    constructor() {
+      this.width = CONFIG.playerSize;
+      this.height = CONFIG.playerSize;
+      this.x = canvas.width / 2 - this.width / 2;
+      this.y = canvas.height - this.height - 50;
+    }
+
+    draw() {
+      // Draw player ship
+      ctx.save();
+      ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+      
+      // Ship body
+      ctx.fillStyle = '#3b82f6';
+      ctx.beginPath();
+      ctx.moveTo(0, -this.height / 2);
+      ctx.lineTo(-this.width / 2, this.height / 2);
+      ctx.lineTo(this.width / 2, this.height / 2);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Ship highlight
+      ctx.fillStyle = '#60a5fa';
+      ctx.beginPath();
+      ctx.moveTo(0, -this.height / 2);
+      ctx.lineTo(-this.width / 4, this.height / 4);
+      ctx.lineTo(this.width / 4, this.height / 4);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Engine glow
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(-this.width / 4, this.height / 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(this.width / 4, this.height / 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.restore();
+    }
+
+    moveTo(x: number, y: number) {
+      this.x = Math.max(0, Math.min(canvas.width - this.width, x - this.width / 2));
+      this.y = Math.max(0, Math.min(canvas.height - this.height, y - this.height / 2));
+    }
+
+    getBounds() {
+      return {
+        x: this.x,
+        y: this.y,
+        width: this.width,
+        height: this.height,
+      };
+    }
+  }
+
+  // Bullet Class
+  class Bullet {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    speed: number;
+
+    constructor(x: number, y: number) {
+      this.width = CONFIG.bulletSize;
+      this.height = CONFIG.bulletSize * 2;
+      this.x = x - this.width / 2;
+      this.y = y;
+      this.speed = CONFIG.bulletSpeed;
+    }
+
+    draw() {
+      ctx.fillStyle = '#fbbf24';
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#fbbf24';
+      ctx.fillRect(this.x, this.y, this.width, this.height);
+      ctx.shadowBlur = 0;
+    }
+
+    update() {
+      this.y -= this.speed;
+    }
+
+    isOffScreen() {
+      return this.y + this.height < 0;
+    }
+
+    getBounds() {
+      return {
+        x: this.x,
+        y: this.y,
+        width: this.width,
+        height: this.height,
+      };
+    }
+  }
+
+  // Enemy Class
+  class Enemy {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    speed: number;
+
+    constructor() {
+      this.width = CONFIG.enemySize;
+      this.height = CONFIG.enemySize;
+      this.x = Math.random() * (canvas.width - this.width);
+      this.y = -this.height;
+      this.speed = CONFIG.enemySpeed + Math.random() * 2;
+    }
+
+    draw() {
+      ctx.save();
+      ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+      
+      // Enemy body
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(0, this.height / 2);
+      ctx.lineTo(-this.width / 2, -this.height / 2);
+      ctx.lineTo(this.width / 2, -this.height / 2);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Enemy highlight
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath();
+      ctx.moveTo(0, this.height / 2);
+      ctx.lineTo(-this.width / 4, -this.height / 4);
+      ctx.lineTo(this.width / 4, -this.height / 4);
+      ctx.closePath();
+      ctx.fill();
+      
+      ctx.restore();
+    }
+
+    update() {
+      this.y += this.speed;
+    }
+
+    isOffScreen() {
+      return this.y > canvas.height;
+    }
+
+    getBounds() {
+      return {
+        x: this.x,
+        y: this.y,
+        width: this.width,
+        height: this.height,
+      };
+    }
+  }
+
+  // Collision Detection
+  function checkCollision(a: any, b: any) {
+    return (
+      a.x < b.x + b.width &&
+      a.x + a.width > b.x &&
+      a.y < b.y + b.height &&
+      a.y + a.height > b.y
+    );
+  }
+
+  // Spawn Enemy
+  function spawnEnemy() {
+    if (Math.random() < CONFIG.enemySpawnRate) {
+      gameState.enemies.push(new Enemy());
+    }
+  }
+
+  // Fire Bullet
+  function fireBullet() {
+    const now = Date.now();
+    if (now - gameState.lastFireTime > CONFIG.fireRate) {
+      const player = gameState.player!;
+      gameState.bullets.push(
+        new Bullet(player.x + player.width / 2, player.y)
+      );
+      gameState.lastFireTime = now;
+    }
+  }
+
+  // Update Game
+  function update() {
+    if (!gameState.running || gameState.paused) return;
+
+    // Update bullets
+    gameState.bullets = gameState.bullets.filter((bullet) => {
+      bullet.update();
+      return !bullet.isOffScreen();
+    });
+
+    // Update enemies
+    gameState.enemies = gameState.enemies.filter((enemy) => {
+      enemy.update();
+      
+      // Check collision with player
+      if (checkCollision(enemy.getBounds(), gameState.player!.getBounds())) {
+        gameState.health -= 10;
+        updateUI();
+        if (gameState.health <= 0) {
+          gameOver();
+        }
+        return false;
+      }
+      
+      return !enemy.isOffScreen();
+    });
+
+    // Check bullet-enemy collisions
+    for (let i = gameState.bullets.length - 1; i >= 0; i--) {
+      const bullet = gameState.bullets[i];
+      for (let j = gameState.enemies.length - 1; j >= 0; j--) {
+        const enemy = gameState.enemies[j];
+        if (checkCollision(bullet.getBounds(), enemy.getBounds())) {
+          gameState.bullets.splice(i, 1);
+          gameState.enemies.splice(j, 1);
+          gameState.score += 10;
+          updateUI();
+          break;
+        }
+      }
+    }
+
+    // Spawn enemies
+    spawnEnemy();
+
+    // Auto-fire
+    fireBullet();
+  }
+
+  // Draw Game
+  function draw() {
+    // Clear canvas
+    ctx.fillStyle = '#0a0e27';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw stars background
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    for (let i = 0; i < 100; i++) {
+      const x = (i * 137.5) % canvas.width;
+      const y = (i * 217.3) % canvas.height;
+      ctx.fillRect(x, y, 2, 2);
+    }
+
+    // Draw game objects
+    if (gameState.player) {
+      gameState.player.draw();
+    }
+    gameState.bullets.forEach((bullet) => bullet.draw());
+    gameState.enemies.forEach((enemy) => enemy.draw());
+  }
+
+  // Game Loop
+  function gameLoop() {
+    update();
+    draw();
+    requestAnimationFrame(gameLoop);
+  }
+
+  // Update UI
+  function updateUI() {
+    document.getElementById('score')!.textContent = gameState.score.toString();
+    document.getElementById('health')!.textContent = gameState.health.toString();
+  }
+
+  // Start Game
+  function startGame() {
+    gameState = {
+      running: true,
+      paused: false,
+      score: 0,
+      health: 100,
+      player: new Player(),
+      bullets: [],
+      enemies: [],
+      lastFireTime: 0,
+      touchX: null,
+      touchY: null,
+    };
+    updateUI();
+    document.getElementById('startScreen')!.classList.add('hidden');
+    document.getElementById('gameOver')!.classList.add('hidden');
+  }
+
+  // Game Over
+  function gameOver() {
+    gameState.running = false;
+    document.getElementById('finalScore')!.textContent = gameState.score.toString();
+    document.getElementById('gameOver')!.classList.remove('hidden');
+  }
+
+  // Toggle Pause
+  function togglePause() {
+    if (gameState.running) {
+      gameState.paused = !gameState.paused;
+      const btn = document.getElementById('pauseBtn')!;
+      btn.textContent = gameState.paused ? '▶' : '⏸';
+    }
+  }
+
+  // Touch Controls
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (gameState.running && !gameState.paused) {
+      const touch = e.touches[0];
+      gameState.touchX = touch.clientX;
+      gameState.touchY = touch.clientY;
+      gameState.player!.moveTo(touch.clientX, touch.clientY);
+    }
+  });
+
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (gameState.running && !gameState.paused) {
+      const touch = e.touches[0];
+      gameState.touchX = touch.clientX;
+      gameState.touchY = touch.clientY;
+      gameState.player!.moveTo(touch.clientX, touch.clientY);
+    }
+  });
+
+  canvas.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    gameState.touchX = null;
+    gameState.touchY = null;
+  });
+
+  // Mouse Controls (for desktop testing)
+  let mouseDown = false;
+  canvas.addEventListener('mousedown', (e) => {
+    mouseDown = true;
+    if (gameState.running && !gameState.paused) {
+      gameState.player!.moveTo(e.clientX, e.clientY);
+    }
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (mouseDown && gameState.running && !gameState.paused) {
+      gameState.player!.moveTo(e.clientX, e.clientY);
+    }
+  });
+
+  canvas.addEventListener('mouseup', () => {
+    mouseDown = false;
+  });
+
+  // Event Listeners
+  document.getElementById('startBtn')!.addEventListener('click', startGame);
+  document.getElementById('restartBtn')!.addEventListener('click', startGame);
+  document.getElementById('pauseBtn')!.addEventListener('click', togglePause);
+
+  // Start game loop
+  gameLoop();
+</script>
+</Layout>
