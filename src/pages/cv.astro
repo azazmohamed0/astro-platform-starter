@@ -1,0 +1,207 @@
+---
+// Mohamed Azaz - Professional Football Player CV
+const title = "Mohamed Azaz - Football Player CV";
+const description = "Professional CV of Mohamed Azaz - Student Athlete and Football Player";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content={description}>
+    <title>{title}</title>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .cv-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 py-8 px-4">
+    <div class="cv-container max-w-4xl mx-auto bg-white shadow-lg p-8 md:p-12">
+        
+        <!-- Header Section -->
+        <header class="border-b-2 border-gray-800 pb-6 mb-6">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">MOHAMED AZAZ</h1>
+            <p class="text-xl text-gray-700 font-semibold">Student Athlete | Football Player</p>
+            <div class="mt-4 text-gray-600">
+                <p>Age: 15 Years Old</p>
+                <p>Location: Tunisia</p>
+                <p>Email: mohamed.azaz@email.com</p>
+                <p>Phone: +216 XX XXX XXX</p>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">PROFESSIONAL SUMMARY</h2>
+            <p class="text-gray-700 leading-relaxed">
+                Dedicated and passionate 15-year-old student athlete with extensive football experience across multiple competitive clubs. 
+                Demonstrated commitment to athletic excellence while maintaining strong academic performance at TCSF. 
+                Proven ability to adapt to different team environments, work collaboratively with teammates, and continuously improve technical skills. 
+                Seeking opportunities to further develop football career while pursuing educational goals.
+            </p>
+        </section>
+
+        <!-- Education -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">EDUCATION</h2>
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">TCSF (Tunisian School)</h3>
+                <p class="text-gray-600">Current Student | 2020 - Present</p>
+                <ul class="list-disc list-inside text-gray-700 mt-2 ml-4">
+                    <li>Maintaining strong academic performance while pursuing athletic career</li>
+                    <li>Balancing rigorous training schedule with educational commitments</li>
+                    <li>Developing time management and organizational skills</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Football Experience -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">FOOTBALL EXPERIENCE</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800">Boujar FC</h3>
+                <p class="text-gray-600 italic">Youth Team Player</p>
+                <ul class="list-disc list-inside text-gray-700 mt-2 ml-4">
+                    <li>Competed in youth league matches and tournaments</li>
+                    <li>Developed tactical awareness and positional play</li>
+                    <li>Contributed to team success through consistent performance</li>
+                    <li>Participated in regular training sessions and skill development programs</li>
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800">A.R.E.A (Association Régionale d'Éducation et d'Animation)</h3>
+                <p class="text-gray-600 italic">Youth Team Player</p>
+                <ul class="list-disc list-inside text-gray-700 mt-2 ml-4">
+                    <li>Enhanced technical skills through structured training programs</li>
+                    <li>Gained experience in competitive match situations</li>
+                    <li>Developed teamwork and communication abilities</li>
+                    <li>Learned discipline and commitment to team objectives</li>
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800">JKC (Jeunesse Kairouanaise Club)</h3>
+                <p class="text-gray-600 italic">Youth Team Player</p>
+                <ul class="list-disc list-inside text-gray-700 mt-2 ml-4">
+                    <li>Began competitive football career and foundational skill development</li>
+                    <li>Participated in youth academy training programs</li>
+                    <li>Built strong foundation in football fundamentals</li>
+                    <li>Demonstrated dedication and passion for the sport</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Football Skills & Attributes -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">FOOTBALL SKILLS & ATTRIBUTES</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Technical Skills</h3>
+                    <ul class="list-disc list-inside text-gray-700 ml-4">
+                        <li>Ball control and dribbling</li>
+                        <li>Passing accuracy (short and long range)</li>
+                        <li>Shooting technique</li>
+                        <li>Defensive positioning</li>
+                        <li>Tactical awareness</li>
+                        <li>Speed and agility</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Personal Attributes</h3>
+                    <ul class="list-disc list-inside text-gray-700 ml-4">
+                        <li>Strong work ethic</li>
+                        <li>Team player mentality</li>
+                        <li>Coachable and receptive to feedback</li>
+                        <li>Competitive spirit</li>
+                        <li>Leadership potential</li>
+                        <li>Resilience under pressure</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Skills -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">ADDITIONAL SKILLS</h2>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">Languages</h3>
+                <ul class="list-disc list-inside text-gray-700 ml-4">
+                    <li>Arabic (Native)</li>
+                    <li>French (Fluent)</li>
+                    <li>English (Intermediate)</li>
+                </ul>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">Soft Skills</h3>
+                <ul class="list-disc list-inside text-gray-700 ml-4">
+                    <li>Time management - Balancing academics and athletics</li>
+                    <li>Discipline and commitment</li>
+                    <li>Adaptability to different team environments</li>
+                    <li>Communication and collaboration</li>
+                    <li>Goal-oriented mindset</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Achievements & Highlights -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">ACHIEVEMENTS & HIGHLIGHTS</h2>
+            <ul class="list-disc list-inside text-gray-700 ml-4">
+                <li>Successfully competed across three different football clubs, demonstrating versatility</li>
+                <li>Maintained consistent academic performance while pursuing intensive athletic training</li>
+                <li>Developed strong foundation in competitive football from young age</li>
+                <li>Demonstrated commitment to continuous improvement and skill development</li>
+                <li>Built experience in various team dynamics and coaching styles</li>
+            </ul>
+        </section>
+
+        <!-- Training & Development -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">TRAINING & DEVELOPMENT</h2>
+            <ul class="list-disc list-inside text-gray-700 ml-4">
+                <li>Regular participation in structured training sessions (4-5 times per week)</li>
+                <li>Physical conditioning and fitness training</li>
+                <li>Tactical analysis and match preparation</li>
+                <li>Individual skill development sessions</li>
+                <li>Commitment to continuous learning and improvement</li>
+            </ul>
+        </section>
+
+        <!-- Career Objectives -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">CAREER OBJECTIVES</h2>
+            <ul class="list-disc list-inside text-gray-700 ml-4">
+                <li>Continue developing football skills at competitive youth level</li>
+                <li>Pursue opportunities with professional youth academies</li>
+                <li>Maintain academic excellence while advancing athletic career</li>
+                <li>Represent club and potentially national youth teams</li>
+                <li>Build foundation for professional football career</li>
+            </ul>
+        </section>
+
+        <!-- References -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 border-b border-gray-300 pb-2">REFERENCES</h2>
+            <p class="text-gray-700">Available upon request from coaches at JKC, A.R.E.A, and Boujar FC</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-gray-300 text-center text-gray-600 text-sm no-print">
+            <p>This CV is optimized for Applicant Tracking Systems (ATS)</p>
+            <button onclick="window.print()" class="mt-4 bg-gray-800 text-white px-6 py-2 rounded hover:bg-gray-700 transition">
+                Download / Print CV
+            </button>
+        </footer>
+    </div>
+</body>
+</html>
